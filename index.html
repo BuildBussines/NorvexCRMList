@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialsheet — Lead & Call Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div>
+      <div class="mark">CRM</div>
+      <h1>Dialsheet</h1>
+      <div class="tagline">put the lead in → work the call → move it along</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="Search name or phone…" oninput="render()">
+    <button class="btn-primary" onclick="openForm()">+ New Lead</button>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<main>
+  <div class="board" id="board"></div>
+</main>
+
+<footer>Dialsheet — data stays in this browser only (local storage), nothing is sent anywhere.</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">New Lead</h2>
+    <form id="leadForm" onsubmit="saveLead(event)">
+      <input type="hidden" id="leadId">
+      <div class="field">
+        <label>Name</label>
+        <input id="fName" required placeholder="Full name">
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input id="fPhone" required placeholder="03xx-xxxxxxx">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="fEmail" type="email" placeholder="optional">
+      </div>
+      <div class="field">
+        <label>Source</label>
+        <select id="fSource">
+          <option>Cold Call</option>
+          <option>Referral</option>
+          <option>Website</option>
+          <option>Social Media</option>
+          <option>Walk-in</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Stage</label>
+        <select id="fStatus">
+          <option value="new">New</option>
+          <option value="calling">Cold Calling</option>
+          <option value="followup">Follow-up</option>
+          <option value="won">Converted</option>
+          <option value="lost">Lost</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="fNotes" placeholder="What was said, next step, etc."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="danger-link" id="deleteBtn" onclick="deleteLead()" style="display:none;">Delete lead</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn-ghost" onclick="closeForm()">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
